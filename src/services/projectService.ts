@@ -1,9 +1,10 @@
 "use server"
 
-import type { Project, ProjectCategory, ProjectLevel, ProjectStatus, MergedProject } from "@/types/project"
+import type { Project, ProjectCategory, ProjectLevel, ProjectStatus, ProjectManual, MergedProject } from "@/types/project"
 import type { GitHubRepo } from "@/types/github"
-import { fetchRepos, fetchRepoLanguages, fetchRepoReadme } from "./github"
+import { fetchRepos, fetchRepoLanguages } from "./github"
 import projectsData from "@/data/projects.json"
+import { SITE } from "@/lib/constants"
 
 function classifyRepo(repo: GitHubRepo): {
   category: ProjectCategory
@@ -16,7 +17,7 @@ function classifyRepo(repo: GitHubRepo): {
 
   let category: ProjectCategory = "Otros"
   let level: ProjectLevel = "principiante"
-  let status: ProjectStatus = "completado"
+  const status: ProjectStatus = "completado"
 
   if (name.includes("api") || name.includes("graphql")) category = "APIs"
   else if (name.includes("landing") || name.includes("frontend") || ["html", "css", "javascript", "typescript", "vue"].includes(lang))
@@ -85,7 +86,7 @@ async function repoToProject(repo: GitHubRepo): Promise<Project> {
 export async function getProjects(): Promise<MergedProject[]> {
   const githubRepos = await fetchRepos()
 
-  const manualProjects: import("@/types/project").ProjectManual[] = (projectsData as any).projects || []
+  const manualProjects = ((projectsData as { projects?: unknown[] }).projects ?? []) as ProjectManual[]
 
   const githubProjects: Project[] = await Promise.all(
     githubRepos.map((repo) => repoToProject(repo))
@@ -102,11 +103,13 @@ export async function getProjects(): Promise<MergedProject[]> {
     if (existing) {
       projectMap.set(mp.nombre, {
         ...existing,
+        title: mp.titulo,
         description: mp.descripcion || existing.description,
         category: mp.categoria || existing.category,
         status: mp.estado || existing.status,
         level: mp.nivel || existing.level,
-        featured: mp.destacado || existing.featured,
+        // la selección manual manda sobre la heurística de GitHub
+        featured: mp.destacado,
         private: mp.privado,
         images: mp.capturas || existing.images,
         client: mp.cliente,
@@ -121,8 +124,10 @@ export async function getProjects(): Promise<MergedProject[]> {
       projectMap.set(mp.nombre, {
         id: `manual-${mp.nombre}`,
         name: mp.nombre,
+        title: mp.titulo,
         description: mp.descripcion,
-        html_url: mp.url_repositorio || "",
+        // si la API de GitHub falla, el enlace sigue llevando al repo
+        html_url: mp.url_repositorio || (mp.privado ? "" : `${SITE.github}/${mp.nombre}`),
         homepage: mp.url_proyecto || null,
         language: mp.tecnologias[0] || null,
         languages: {},
@@ -152,7 +157,11 @@ export async function getProjects(): Promise<MergedProject[]> {
   const featured = projects.filter((p) => p.featured)
   const nonFeatured = projects.filter((p) => !p.featured)
 
-  featured.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
+  featured.sort(
+    (a, b) =>
+      (a.order ?? Infinity) - (b.order ?? Infinity) ||
+      (b.stargazers_count || 0) - (a.stargazers_count || 0)
+  )
   nonFeatured.sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime())
 
   return [...featured, ...nonFeatured]

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { SectionWrapper } from "@/components/shared/SectionWrapper"
+import { SectionHeading } from "@/components/shared/SectionHeading"
 import { EXPERIENCES } from "@/lib/constants"
 
 export function Experience() {
@@ -15,9 +16,9 @@ export function Experience() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <h2 className="mb-12 text-3xl font-bold tracking-tight">Experiencia</h2>
+        <SectionHeading eyebrow="Trayectoria" title="Experiencia" />
 
-        <div className="relative space-y-8 before:absolute before:left-[7px] before:top-2 before:h-[calc(100%-16px)] before:w-[2px] before:bg-border">
+        <div className="relative space-y-8 before:absolute before:left-[7px] before:top-2 before:h-[calc(100%-16px)] before:w-[2px] before:bg-gradient-to-b before:from-indigo-400/60 before:to-transparent">
           {EXPERIENCES.map((exp, i) => (
             <motion.div
               key={i}
@@ -27,7 +28,7 @@ export function Experience() {
               transition={{ duration: 0.4, delay: i * 0.1 }}
               className="relative pl-10"
             >
-              <div className="absolute left-0 top-1.5 h-[16px] w-[16px] rounded-full border-2 border-foreground bg-background" />
+              <div className="absolute left-0 top-1.5 h-[16px] w-[16px] rounded-full border-2 border-indigo-400 bg-background shadow-[0_0_12px_rgba(129,140,248,0.6)]" />
               <div className="space-y-2">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
                   <h3 className="font-semibold">{exp.role}</h3>

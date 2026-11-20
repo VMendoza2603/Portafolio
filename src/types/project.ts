@@ -1,6 +1,7 @@
 export interface Project {
   id: string
   name: string
+  title?: string
   description: string
   html_url: string
   homepage: string | null
@@ -45,6 +46,7 @@ export type ProjectLevel = "principiante" | "intermedio" | "avanzado"
 
 export interface ProjectManual {
   nombre: string
+  titulo?: string
   descripcion: string
   categoria: ProjectCategory
   tecnologias: string[]

@@ -5,9 +5,21 @@ import type { GitHubRepo, GitHubRepoLang, GitHubUser } from "@/types/github"
 const GITHUB_USERNAME = "VMendoza2603"
 const GITHUB_API = "https://api.github.com"
 
+// Sin token GitHub permite 60 peticiones/hora; con GITHUB_TOKEN sube a 5000.
+// Configúralo en .env.local y en las variables de entorno de Vercel.
+function githubHeaders(extra?: HeadersInit): HeadersInit {
+  const token = process.env.GITHUB_TOKEN
+  return {
+    Accept: "application/vnd.github+json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...extra,
+  }
+}
+
 export async function fetchUser(): Promise<GitHubUser | null> {
   try {
     const res = await fetch(`${GITHUB_API}/users/${GITHUB_USERNAME}`, {
+      headers: githubHeaders(),
       next: { revalidate: 3600 },
     })
     if (!res.ok) return null
@@ -21,7 +33,7 @@ export async function fetchRepos(): Promise<GitHubRepo[]> {
   try {
     const res = await fetch(
       `${GITHUB_API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-      { next: { revalidate: 3600 } }
+      { headers: githubHeaders(), next: { revalidate: 3600 } }
     )
     if (!res.ok) return []
     const repos: GitHubRepo[] = await res.json()
@@ -34,6 +46,7 @@ export async function fetchRepos(): Promise<GitHubRepo[]> {
 export async function fetchRepoLanguages(owner: string, repo: string): Promise<GitHubRepoLang> {
   try {
     const res = await fetch(`${GITHUB_API}/repos/${owner}/${repo}/languages`, {
+      headers: githubHeaders(),
       next: { revalidate: 86400 },
     })
     if (!res.ok) return {}
@@ -46,7 +59,7 @@ export async function fetchRepoLanguages(owner: string, repo: string): Promise<G
 export async function fetchRepoReadme(owner: string, repo: string): Promise<string | null> {
   try {
     const res = await fetch(`${GITHUB_API}/repos/${owner}/${repo}/readme`, {
-      headers: { Accept: "application/vnd.github.raw+json" },
+      headers: githubHeaders({ Accept: "application/vnd.github.raw+json" }),
       next: { revalidate: 86400 },
     })
     if (!res.ok) return null

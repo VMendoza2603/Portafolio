@@ -36,10 +36,12 @@ export interface Certificate {
   url?: string
 }
 
+export type SkillLevel = "domino" | "frecuente" | "aprendiendo"
+
 export interface Skill {
   name: string
   category: string
-  level: number
+  level: SkillLevel
 }
 
 export interface SocialLink {

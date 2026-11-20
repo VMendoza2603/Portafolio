@@ -28,6 +28,7 @@ export const TECH_STACK: TechCategory[] = [
       { name: "React", icon: "SiReact" },
       { name: "Next.js", icon: "SiNextdotjs" },
       { name: "Angular", icon: "SiAngular" },
+      { name: "Vue.js", icon: "SiVuedotjs" },
       { name: "JavaScript", icon: "SiJavascript" },
       { name: "TypeScript", icon: "SiTypescript" },
       { name: "HTML5", icon: "SiHtml5" },
@@ -43,6 +44,8 @@ export const TECH_STACK: TechCategory[] = [
       { name: "Express", icon: "SiExpress" },
       { name: "PHP", icon: "SiPhp" },
       { name: "Laravel", icon: "SiLaravel" },
+      { name: "Python", icon: "SiPython" },
+      { name: "Django", icon: "SiDjango" },
       { name: "GraphQL", icon: "SiGraphql" },
     ],
   },
@@ -51,6 +54,8 @@ export const TECH_STACK: TechCategory[] = [
     items: [
       { name: "SQL Server", icon: "SiMicrosoftsqlserver" },
       { name: "MySQL", icon: "SiMysql" },
+      { name: "PostgreSQL", icon: "SiPostgresql" },
+      { name: "MongoDB", icon: "SiMongodb" },
     ],
   },
   {
@@ -86,14 +91,17 @@ export const EDUCATION: Education[] = [
 ]
 
 export const SKILLS: Skill[] = [
-  { name: "Desarrollo Web", category: "desarrollo", level: 90 },
-  { name: "React / Next.js", category: "frontend", level: 85 },
-  { name: "Node.js", category: "backend", level: 80 },
-  { name: "TypeScript", category: "lenguaje", level: 80 },
-  { name: "Bases de Datos", category: "datos", level: 75 },
-  { name: "Docker", category: "devops", level: 65 },
-  { name: "Git & GitHub", category: "herramientas", level: 85 },
-  { name: "UI/UX Design", category: "diseno", level: 70 },
+  { name: "Desarrollo Web", category: "desarrollo", level: "domino" },
+  { name: "React / Next.js", category: "frontend", level: "domino" },
+  { name: "Git & GitHub", category: "herramientas", level: "domino" },
+  { name: "HTML & CSS responsive", category: "frontend", level: "domino" },
+  { name: "Node.js / Express", category: "backend", level: "frecuente" },
+  { name: "TypeScript", category: "lenguaje", level: "frecuente" },
+  { name: "APIs REST y JWT", category: "backend", level: "frecuente" },
+  { name: "Bases de Datos SQL y MongoDB", category: "datos", level: "frecuente" },
+  { name: "Docker", category: "devops", level: "aprendiendo" },
+  { name: "GraphQL", category: "backend", level: "aprendiendo" },
+  { name: "UI/UX Design", category: "diseno", level: "aprendiendo" },
 ]
 
 export const CERTIFICATES: Certificate[] = []

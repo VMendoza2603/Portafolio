@@ -8,6 +8,7 @@ import { z } from "zod"
 import { Send, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { SectionWrapper } from "@/components/shared/SectionWrapper"
+import { SectionHeading } from "@/components/shared/SectionHeading"
 import { sendEmail } from "@/services/email"
 
 const contactSchema = z.object({
@@ -57,14 +58,14 @@ export function Contact() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-xl"
       >
-        <h2 className="mb-8 text-3xl font-bold tracking-tight">Contacto</h2>
+        <SectionHeading eyebrow="Hablemos" title="Contacto" description="¿Tienes un proyecto en mente o una oportunidad? Escríbeme y te responderé pronto." />
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 rounded-2xl border border-white/[0.08] bg-card/60 p-6 backdrop-blur-sm sm:p-8">
           <div>
             <input
               {...register("name")}
               placeholder="Nombre"
-              className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
             />
             {errors.name && (
               <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>
@@ -75,7 +76,7 @@ export function Contact() {
             <input
               {...register("email")}
               placeholder="Email"
-              className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
             />
             {errors.email && (
               <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
@@ -86,7 +87,7 @@ export function Contact() {
             <input
               {...register("subject")}
               placeholder="Asunto"
-              className="w-full rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
             />
             {errors.subject && (
               <p className="mt-1 text-xs text-red-500">{errors.subject.message}</p>
@@ -98,7 +99,7 @@ export function Contact() {
               {...register("message")}
               placeholder="Mensaje"
               rows={5}
-              className="w-full resize-none rounded-lg border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+              className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
             />
             {errors.message && (
               <p className="mt-1 text-xs text-red-500">{errors.message.message}</p>
@@ -108,7 +109,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 hover:brightness-110 disabled:opacity-50"
           >
             {isSubmitting ? (
               <>
